@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SisiRadar · qué compran los que saben</title>
+<meta name="description" content="Lo que compran los jefes de las empresas y los grandes fondos, en un mapa y con la fuente oficial. De @sisiinvests.">
+<meta property="og:title" content="SisiRadar · qué compran los que saben">
+<meta property="og:description" content="Lo que compran los jefes de las empresas y los grandes fondos, en un mapa. De @sisiinvests.">
+<meta property="og:image" content="https://radar.finance.ad/portada.jpg">
+<meta property="og:url" content="https://radar.finance.ad/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#3565F2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0E1D4D;--ink:#F7F9FF;--muted:#B4C2EA;--line:#2E468F;--blue:#3565F2;--up:#3DD68C;--pad:clamp(20px,5vw,64px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,p,table{margin:0}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.top,.say{background:var(--blue)}.top{border-color:#ffffff40!important}.top a,.say p{color:#fff!important}
+.top{display:flex;align-items:center;gap:6px 28px;padding:0 var(--pad);min-height:64px;border-bottom:1px solid var(--line)}
+.top b{font-weight:800;font-size:1.15rem;letter-spacing:-.03em}
+.top nav{display:flex;gap:26px;margin-left:auto;white-space:nowrap}
+.top a{font-size:.95rem;text-decoration:none;padding:9px 0}
+.top a:hover{text-decoration:underline}
+.top a.cesta{background:#FF9A3D;color:#0E1D4D!important;font-weight:700;padding:5px 10px;align-self:center}
+@media(max-width:759px){.top{flex-wrap:wrap;padding-top:14px}.top nav{margin:0 calc(var(--pad)*-1);padding:0 var(--pad);width:calc(100% + var(--pad)*2);flex-wrap:wrap;gap:0 20px;padding-bottom:8px}}
+.hero{display:grid;border-bottom:1px solid var(--line)}
+.say{padding:clamp(44px,8vw,96px) var(--pad) 40px}
+h1{font-size:clamp(3rem,13.5vw,5.6rem);line-height:.95;letter-spacing:-.05em;font-weight:700}
+.say p{color:var(--muted);max-width:34em;margin-top:24px}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-block;padding:15px 22px;font-weight:600;text-decoration:none;border:1px solid var(--line)}
+.btn{border-color:#ffffff80}.btn.w{background:#fff;color:#1D3FB0;border-color:#fff}
+.btn:hover{border-color:#fff}
+.pic{position:relative;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
+#burbujas{display:block;width:100%;height:112vw;max-height:620px}
+#burbujas a{cursor:pointer}#burbujas circle{transition:stroke-width .15s}#burbujas a:hover circle,#burbujas a:focus circle{stroke:#fff;stroke-width:3}
+#burbujas a:focus{outline:none}
+#burbujas text{fill:#0A1638;font:700 10px Archivo,system-ui,sans-serif;text-anchor:middle;pointer-events:none;letter-spacing:-.02em}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;padding:14px var(--pad) 18px;font-size:.88rem;color:var(--muted)}
+.key span{display:inline-flex;align-items:center;gap:7px}.key i{width:11px;height:11px;border-radius:50%}
+@media(min-width:960px){.hero{grid-template-columns:minmax(0,10fr) minmax(0,12fr);height:min(780px,calc(100vh - 64px));min-height:620px}.say{display:flex;flex-direction:column;justify-content:center;padding-block:40px}#burbujas{flex:1;min-height:0;height:auto;max-height:none}.key{padding-inline:24px}h1{font-size:clamp(3.4rem,6vw,5.4rem)}}
+.steps{list-style:none;margin:40px 0 0;padding:0;display:grid;gap:32px}
+.steps p{color:var(--muted);margin-top:8px}.steps h3,.tool h3{margin:0;font-size:1.3rem;letter-spacing:-.02em;line-height:1.2}
+.fotos img{display:block;width:100%;height:auto;border:1px solid var(--line)}.fotos li>div{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center;margin-top:18px}.fotos p{grid-column:1/-1}.fotos .n{background:#FF9A3D;color:#0E1D4D;width:44px;height:44px;display:grid;place-items:center;font-size:1.4rem}
+@media(min-width:800px){.steps.fotos{gap:32px}.steps{grid-template-columns:repeat(3,1fr);gap:48px}}
+.tool{display:grid;gap:6px 48px;padding:26px 0;border-top:1px solid var(--line);text-decoration:none}
+.tools{margin-top:40px;border-bottom:1px solid var(--line)}
+.tool h3{font-size:clamp(1.5rem,3.4vw,2.1rem);letter-spacing:-.035em}.tool p{color:var(--muted);max-width:36em}
+.tool span{font-weight:600;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+@media(min-width:800px){.tool span{text-align:right}}
+.tool:hover h3{color:#8DB4FF}
+@media(min-width:800px){.tool{grid-template-columns:4fr 7fr 10rem;align-items:baseline}}
+.two h3{margin:32px 0 8px;font-size:1.25rem;letter-spacing:-.02em}
+.who{display:grid;gap:36px;margin-top:40px}.who>div{border-top:1px solid var(--line);padding-top:20px}
+.who b{font-size:clamp(1.7rem,2.6vw,2.2rem);letter-spacing:-.045em;line-height:1;color:var(--up);white-space:nowrap}
+.who h3{margin:14px 0 6px;font-size:1.2rem}.who p{color:var(--muted)}
+@media(min-width:800px){.who{grid-template-columns:repeat(3,1fr);gap:48px}}
+#casos .two h3,#casos h3{margin:0 0 12px;font-size:1.45rem;line-height:1.2}
+#raiz{border-bottom:0}#hilo{background:#E8EEFF;color:#0E1D4D;--muted:#45568C;--line:#BECBF2}
+.bars{margin-top:28px;display:grid;gap:14px}.bar{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:end}
+.bar a,.bar div b{font-weight:700;text-decoration:none}.bar a:hover{text-decoration:underline}.bar small{display:block;color:var(--muted);font-size:.88rem;line-height:1.3}
+.bar i{grid-column:1/-1;height:16px;background:var(--blue)}.bar.ref i{background:#90A2D8}.bar>b{font-variant-numeric:tabular-nums}
+@media(min-width:800px){.bar{grid-template-columns:17rem 1fr 5.5rem;align-items:center}.bar i{grid-column:2;grid-row:1;height:34px}.bar>b{text-align:right}}
+.who a{color:var(--ink)}.who p+p{margin-top:10px}
+#value{background:var(--blue);color:#fff}
+#lunes{background:#E8EEFF;color:#0E1D4D}
+.btn.d{background:#0E1D4D;color:#fff;border-color:#0E1D4D}
+section{padding:clamp(56px,8vw,104px) var(--pad);border-bottom:1px solid var(--line)}
+h2{font-size:clamp(1.9rem,5vw,3rem);line-height:1.05;letter-spacing:-.04em;font-weight:700;max-width:17em}
+.sub{color:var(--muted);margin-top:14px;max-width:38em}
+table{width:100%;border-collapse:collapse;margin-top:36px;font-variant-numeric:tabular-nums}
+td{padding:16px 0;border-top:1px solid var(--line);vertical-align:baseline}
+tr:last-child td{border-bottom:1px solid var(--line)}
+td a{font-weight:600;text-decoration:none}td a:hover{text-decoration:underline}
+td small{display:block;color:var(--muted);font-size:.9rem}
+td:last-child{text-align:right;font-weight:600;color:var(--up);white-space:nowrap;padding-left:16px}
+.two{display:grid;gap:40px}
+@media(min-width:800px){.two{grid-template-columns:1fr 1fr;gap:64px}}
+.two p+p{margin-top:16px}
+#compras{background:#E8EEFF;color:#0E1D4D;--muted:#45568C;--line:#BECBF2;--up:#0B7A49}
+details{border-top:1px solid var(--line);padding:18px 0;max-width:48em}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--muted);margin-top:8px}
+footer{padding:40px var(--pad) 56px;color:var(--muted);font-size:.88rem}
+footer p{max-width:62em}footer p+p{margin-top:12px}
+#idioma{background:transparent;color:inherit;border:1px solid rgba(255,255,255,.5);font:inherit;font-size:.92rem;padding:9px 8px;margin-left:auto}#idioma option{color:#0E1D4D}
+@media(max-width:799px){header.top{flex-wrap:wrap}header.top b{order:0}#idioma{order:1}header.top nav{order:2;width:100%}}
+</style></head><body>
+<header class="top"><b>SisiRadar</b><nav><a href="app/map/">Mapa</a><a href="app/chain/">Cadenas</a><a href="app/investors/">Quién compra</a><a class="cesta" href="app/portfolio/">Tu cartera</a><a href="radar/">Noticias del lunes</a><a href="app/about/">Quién soy</a><a href="app/calculator/">Calculadora</a></nav><select id="idioma" aria-label="Idioma / Language"><option value="es">ES</option><option value="en">EN</option><option value="fr">FR</option><option value="pt">PT</option></select></header>
+<main>
+  <div class="hero">
+    <div class="say">
+      <h1>Mira qué compran los que saben</h1>
+      <p>Los jefes que compran acciones de su propia empresa y los grandes fondos, en un mapa. Eliges una tendencia, bajas hasta la raíz y ves quién está comprando.</p>
+      <div class="go"><a class="btn w" href="app/map/">Abrir el mapa</a><a class="btn" href="radar/">Mis noticias del lunes</a></div>
+      <p style="font-size:.92rem;margin-top:18px">Gratis por ahora y sin registrarte.</p>
+    </div>
+    <div class="pic">
+      <svg id="burbujas" role="group" aria-label="Las empresas donde los grandes fondos tienen más dinero"></svg>
+      <div class="key"><span><i style="background:#3DD68C"></i>Más fondos comprando</span><span><i style="background:#FF7A70"></i>Más vendiendo</span><span><i style="background:#90A2D8"></i>Empate</span><span>Más grande, más dinero dentro</span></div>
+    </div>
+  </div>
+
+  <section id="como">
+    <h2>Cómo funciona el mapa</h2>
+    <ol class="steps fotos">
+      <li><a href="app/map/?guia=1"><img src="paso1.jpg" width="960" height="822" alt="El recuadro de las tendencias, con Semiconductores elegida"></a><div><b class="n">1</b><h3>Elige una tendencia</h3><p>Cada una tiene su color. Aquí hemos tocado Semiconductores.</p></div></li>
+      <li><a href="app/map/?guia=1"><img src="paso2.jpg" width="960" height="822" alt="El mapa de semiconductores: abajo, la memoria y la empresa que la vende, Micron"></a><div><b class="n">2</b><h3>Baja un paso</h3><p>Los cuadrados son lo que hace falta y los círculos, quien lo vende. La memoria la hace Micron (MU).</p></div></li>
+      <li><a href="app/map/?guia=1"><img src="paso3.jpg" width="960" height="822" alt="La ficha de Micron Technology"></a><div><b class="n">3</b><h3>Toca la empresa</h3><p>Se abre su ficha: a qué se dedica, a quién le vende y quién la está comprando.</p></div></li>
+    </ol>
+    <p style="margin-top:36px"><a class="btn w" href="app/map/?guia=1">Prueba con el asistente</a></p>
+  </section>
+
+  <section id="cesta">
+    <div class="two">
+      <div><h2>Haz tu cesta y mira tu mapa</h2>
+        <p style="margin-top:24px">Cada empresa tiene su botón «Añadir a la cesta». Mete las acciones que tienes o las que te llaman la atención.</p>
+        <p style="margin-top:16px">Después abre la cesta, arriba. Te sale un mapa solo con las tuyas y ves cuáles están relacionadas.</p>
+        <p style="margin-top:16px">En el ejemplo, Micron le vende a NVIDIA, y NVIDIA compite con Broadcom. Si a una le va mal, mira las otras.</p>
+        <div style="margin-top:32px"><a class="btn" style="background:#FF9A3D;color:#0E1D4D;border-color:#FF9A3D" href="app/portfolio/">Montar mi cartera</a></div>
+        <p style="margin-top:16px;font-size:.95rem">La cesta se queda en tu navegador. Yo no la veo.</p></div>
+      <a href="app/portfolio/"><img src="cesta.jpg" width="1120" height="1130" loading="lazy" style="display:block;width:100%;height:auto;border:1px solid var(--line)" alt="Mapa propio con Micron, NVIDIA y Broadcom conectadas"></a>
+    </div>
+  </section>
+
+  <section id="raiz">
+    <div class="two">
+      <div><h2>El que se hizo rico con el oro no buscaba oro</h2></div>
+      <div>
+        <p>California, 1848. Samuel Brannan tiene una tienda cerca del río donde acaba de aparecer oro. Mete un poco en una botellita, se va a San Francisco y se pone a gritar por la calle: ¡Oro, oro, oro!</p>
+        <p>En unas semanas, tres de cada cuatro hombres se habían ido a cavar. ¿Y dónde compraban las cosas para cavar y para comer? En la tienda de Brannan. Llegó a vender 5.000 dólares en un día y acabó siendo el hombre más rico de California. Él no cavó.</p>
+        <p>Cuando todo el mundo corre detrás de algo, yo me pregunto lo mismo: ¿quién les está vendiendo las palas? A eso lo llamo ir a la raíz.</p>
+        <h3>Te lo explico con panaderías</h3>
+        <p>Imagina que abren cinco panaderías en tu barrio. No tienes ni idea de cuál se va a llenar. Pero las cinco necesitan harina, un horno y luz. Si eres quien vende la harina, te da igual cuál gane.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="hilo">
+    <h2>Con la inteligencia artificial pasó lo mismo</h2>
+    <p class="sub">En noviembre de 2022 salió ChatGPT y todos mirábamos el chat. Pero tira del hilo. Para que te conteste hacen falta chips. Alguien los tiene que fabricar, con una máquina que dibuja el chip con luz, como una impresora finísima. Necesitan memoria. Se calientan muchísimo. Y todo eso va con cables de cobre.</p>
+    <p class="sub" style="color:inherit;font-weight:600">Si a finales de 2022 hubieras puesto 100 dólares en cada una, hoy tendrías:</p>
+    <div class="bars">
+      <div class="bar"><div><a href="app/company/MU/">Micron</a><small>La memoria</small></div><i style="width:100.0%"></i><b>1.521 $</b></div>
+      <div class="bar"><div><a href="app/company/VRT/">Vertiv</a><small>Que no se quemen los ordenadores</small></div><i style="width:89.3%"></i><b>1.358 $</b></div>
+      <div class="bar"><div><a href="app/company/NVDA/">NVIDIA</a><small>Los chips</small></div><i style="width:63.8%"></i><b>971 $</b></div>
+      <div class="bar"><div><a href="app/company/TSM/">TSMC</a><small>La fábrica de chips</small></div><i style="width:30.7%"></i><b>467 $</b></div>
+      <div class="bar"><div><a href="app/company/ASML/">ASML</a><small>La «impresora» de chips</small></div><i style="width:16.2%"></i><b>246 $</b></div>
+      <div class="bar ref"><div><b>La bolsa americana</b><small>El S&P 500, para comparar</small></div><i style="width:12.8%"></i><b>194 $</b></div>
+      <div class="bar"><div><a href="app/company/FCX/">Freeport</a><small>El cobre de los cables</small></div><i style="width:8.9%"></i><b>135 $</b></div>
+    </div>
+    <p class="sub">Las dos que más subieron no eran las más famosas. Micron hace memoria y Vertiv enfría centros de datos. Y fíjate en el cobre: también está en la raíz y ha subido menos que la bolsa. Que algo haga falta no basta, tiene que escasear.</p>
+    <p class="sub" style="font-size:.88rem">Precio de la acción del 30-12-2022 al 24-12-2026, sin dividendos, comisiones ni impuestos.</p>
+  </section>
+
+  <section id="casos">
+    <h2>Dos historias más</h2>
+    <div class="two" style="margin-top:44px">
+      <div>
+        <h3>El bitcoin y las tarjetas de los videojuegos</h3>
+        <p>Al principio, para crear bitcoins bastaba un ordenador con una buena tarjeta gráfica, la pieza que mueve los videojuegos. Luego pasó igual con Ethereum, otra moneda. Los mineros compraban tantas que los que querían jugar no encontraban. Y muchas las hacía NVIDIA.</p>
+        <p>100 dólares en bitcoin a finales de 2015 son hoy unos 11.100. En NVIDIA, unos 17.300. La misma pieza sirvió para los videojuegos, para las criptomonedas y después para la inteligencia artificial.</p>
+      </div>
+      <div>
+        <h3>Moderna, cuando nadie la miraba</h3>
+        <p>Pasó la pandemia y la gente se olvidó de ella. La acción llegó a caer un 95 %. Pero la raíz de Moderna nunca fue el covid. Es una técnica, el ARN mensajero, que enseña a tu cuerpo a defenderse, y se puede probar con otras enfermedades.</p>
+        <p>En agosto de 2026 salieron buenos resultados de su vacuna contra un cáncer de piel, el melanoma. Mientras todos hablábamos de IA, 100 dólares de principios de año se convirtieron en 850. Ojo: quien la compró en lo más alto de 2021 todavía pierde la mitad.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="porque">
+    <h2>Por qué me gusta este método</h2>
+    <ol class="steps">
+      <li><h3>No tienes que adivinar quién gana</h3><p>Da igual qué chat de inteligencia artificial acabe usando la gente. Todos necesitan chips, memoria y luz.</p></li>
+      <li><h3>Lo que escasea se paga caro</h3><p>Si todos quieren lo mismo y solo lo hacen tres empresas, esas tres ponen el precio.</p></li>
+      <li><h3>Lo aburrido se mira menos</h3><p>De ChatGPT habla hasta tu vecino. De quien enfría los ordenadores, casi nadie. Yo empiezo a mirar por ahí.</p></li>
+    </ol>
+    <div class="two" style="margin-top:clamp(56px,8vw,88px)">
+      <div><h2>Y cuándo sale mal</h2></div>
+      <div>
+        <p>Si se acaba la fiebre, la tienda de palas también se vacía. En 2018 se enfriaron las criptomonedas y NVIDIA cayó un 56 % en menos de tres meses. El bitcoin está hoy un 61 % por debajo de su máximo. Micron, un 37 %.</p>
+        <p>¿Y Brannan? Se metió en mil negocios, se arruinó y con casi 70 años vendía lápices de puerta en puerta. Encontrar la raíz es la mitad del trabajo. La otra mitad es no pagar demasiado y no jugártelo todo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="gente">
+    <h2>Gente que invierte tirando del hilo</h2>
+    <div class="who">
+      <div><b>85 veces</b><h3>Baillie Gifford</h3><p>Unos gestores escoceses que compraron NVIDIA en 2016, cuando casi todos la veían como una marca de videojuegos. En 2024 contaron que esa inversión se había multiplicado por 85.</p><p><a href="app/investors/baillie/">Ver qué tienen ahora</a></p></div>
+      <div><b>El triple en un año</b><h3>Stanley Druckenmiller</h3><p>Compró NVIDIA en 2022. Se le triplicó y la vendió porque la veía cara. Siguió subiendo sin él, y lo cuenta así: «Fue un gran error».</p><p><a href="app/investors/druckenmiller/">Ver qué tiene ahora</a></p></div>
+      <div><b>+439 % <span style="color:#FF7A70">y luego −63 %</span></b><h3>Leopold Aschenbrenner</h3><p>Trabajó en OpenAI y montó un fondo para comprar lo que la IA necesita. Ganó un 439 % en seis meses de 2026. En los tres siguientes perdió un 63 %: invertía también con dinero prestado.</p><p><a href="app/investors/aschenbrenner/">Ver qué tiene ahora</a></p></div>
+    </div>
+    <p class="sub">Te pongo al tercero a propósito. Acertó con la idea y aun así tuvo que vender deprisa y barato. Tener razón no te salva si te juegas más de lo que puedes perder.</p>
+  </section>
+
+  <section id="value">
+    <div class="two">
+      <div><h2>¿Y el value investing?</h2></div>
+      <div>
+        <p>Es comprar buenas empresas cuando cuestan menos de lo que valen, y tener paciencia. La raíz me dice dónde mirar. Esto me dice cuánto pagar.</p>
+        <p>Piensa en un piso que vale 200.000 € y que alguien vende por 150.000 € porque tiene prisa. El piso es el mismo, solo que está barato. En bolsa a veces pasa: una acción cae por miedo y el negocio sigue igual de bien.</p>
+        <p>Lo difícil es saber cuánto vale. Tienes que mirar lo que gana la empresa, lo que debe y si seguirá ganando dentro de diez años. Y te puedes equivocar.</p>
+        <h3>¿Esto aporta algo a los demás?</h3>
+        <p>Yo creo que sí. Una empresa que hace falta y a la que le llega dinero puede abrir otra fábrica, contratar gente o acabar una vacuna. Buscar la raíz te obliga a preguntar para qué sirve lo que compras.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="prueba">
+    <h2>Pruébalo tú, en cinco minutos</h2>
+    <div class="tools">
+      <a class="tool" href="app/map/"><h3>1. Elige una moda</h3><p>Algo de lo que hable todo el mundo: la IA, los robots, el espacio, el bitcoin.</p><span>Abrir el mapa</span></a>
+      <a class="tool" href="app/chain/"><h3>2. Tira del hilo</h3><p>¿Qué necesita para existir? ¿Y eso, qué necesita? Baja hasta que llegues a algo aburrido.</p><span>Ver las cadenas</span></a>
+      <a class="tool" href="app/investors/"><h3>3. Mira quién está dentro</h3><p>Los grandes inversores enseñan su cartera cada tres meses. Mira si compran o si se están yendo.</p><span>Ver quién compra</span></a>
+      <a class="tool" href="app/calculator/"><h3>4. Haz tus números</h3><p>Antes de poner un euro, calcula cuánto podrías perder sin que te quite el sueño.</p><span>Ir a la calculadora</span></a>
+    </div>
+    <p class="sub" style="font-size:.88rem">De dónde salen las historias: <a href="https://www.pbs.org/wgbh/americanexperience/features/goldrush-samuel-brannan/" target="_blank" rel="noopener">Brannan, en PBS</a>. <a href="https://www.pcgamer.com/nvidia-sec-fine-cryptocurrency-mining" target="_blank" rel="noopener">Los mineros y NVIDIA, en PC Gamer</a>. <a href="https://finance.yahoo.com/markets/stocks/articles/ai-stocks-dominated-wall-street-173858298.html" target="_blank" rel="noopener">Moderna</a> y precios, en Yahoo Finance. <a href="https://media.bailliegifford.com/mws/nnplkr2m/20241021104331_transcript-scottish-mortgage-portfolio-update-q3-2024.pdf" target="_blank" rel="noopener">Baillie Gifford</a>. <a href="https://fortune.com/2024/10/18/billionaire-investor-druckenmiller-sold-nvidia-regrets-huang-musk-ellison/" target="_blank" rel="noopener">Druckenmiller, en Fortune</a>. Aschenbrenner, en <a href="https://www.disruptionbanking.com/2026/07/30/can-the-situational-awareness-hedge-fund-raise-capital-after-its-439-h1-gain/" target="_blank" rel="noopener">Disruption Banking</a> e <a href="https://invezz.com/ie/news/2026/11/26/aschenbrenners-situational-awareness-fund-fell-63percent-in-q3-can-it-recover/" target="_blank" rel="noopener">Invezz</a>. He elegido historias que salieron bien y otras que no. Lo que pasó antes no asegura lo que pasará.</p>
+  </section>
+
+  <section>
+    <h2>Qué tiene</h2>
+    <div class="tools">
+      <a class="tool" href="app/map/"><h3>Mapa</h3><p>Eliges una tendencia, como la inteligencia artificial, y bajas de los chips a la electricidad y al cobre. En cada paso, las empresas que hay detrás.</p><span>Abrir el mapa</span></a>
+      <a class="tool" href="app/map/?vista=lista"><h3>Ranking</h3><p>La tabla con todas las empresas de una tendencia, lo que vende cada una y de qué depende.</p><span>Ver la tabla</span></a>
+      <a class="tool" href="app/map/?vista=core"><h3>El core</h3><p>La empresa de la que más dependen las demás en cada tendencia.</p><span>Ver el core</span></a>
+      <a class="tool" href="app/chain/"><h3>Cadenas</h3><p>Todo el mundo habla de NVIDIA; aquí ves quién le vende a NVIDIA, paso a paso.</p><span>Ver las cadenas</span></a>
+      <a class="tool" href="app/investors/"><h3>Quién compra</h3><p>Las carteras de 19 grandes inversores, como Ray Dalio o Stanley Druckenmiller: qué tienen, qué han comprado y qué han vendido.</p><span>Ver quién compra</span></a>
+      <a class="tool" href="app/calculator/"><h3>Calculadora</h3><p>Pones lo que ganas, lo que gastas y lo que tienes ahorrado, y te orienta sobre cuánto podrías invertir sin pasarlo mal.</p><span>Hacer mis números</span></a>
+      <a class="tool" href="app/portfolio/"><h3>Tu cartera</h3><p>Metes en la cesta las acciones que tienes y ves tu propio mapa: si están relacionadas y de qué dependen.</p><span>Montar mi cartera</span></a>
+    </div>
+  </section>
+
+  <section id="compras" hidden>
+    <h2>Las compras más grandes de los últimos 90 días</h2>
+    <p class="sub">Jefes y consejeros que han comprado en bolsa acciones de su propia empresa, sin tenerlo programado.</p>
+    <table><tbody></tbody></table>
+    <p class="sub" style="font-size:.92rem"><a href="app/">Ver todos los movimientos</a></p>
+  </section>
+
+  <section id="lunes">
+    <div class="two">
+      <div><h2>Mis noticias del lunes</h2></div>
+      <div>
+        <p>Cada lunes escribo una carta corta con lo más importante que han hecho los jefes esa semana, y si a mí me preocupa o no.</p>
+        <p>La última: ¡Que viene el lobo!</p>
+        <div class="go"><a class="btn d" href="radar/">Leer las noticias del lunes</a></div>
+        <p style="margin-top:24px">Si la quieres cada semana, <a href="https://ig.me/m/sisiinvests" target="_blank" rel="noopener">escríbeme RADAR en Instagram</a>. Y si prefieres que miremos lo tuyo juntas, tengo una <a href="https://sigridveronica.github.io/mentorias/">mentoría de 30 minutos</a>: 70 € para las 10 primeras personas, después 120 €.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 style="margin-bottom:32px">Lo que me preguntáis</h2>
+    <details><summary>¿Hay que pagar?</summary><p>Por ahora no. Pronto será de pago, por 7 € al mes y sin permanencia.</p></details>
+    <details><summary>¿Me sirve si no he invertido nunca?</summary><p>Sí. Déjalo en «Nuevo» y cada movimiento viene explicado. Yo empezaría por la <a href="app/calculator/">calculadora</a>.</p></details>
+    <details><summary>¿Me dices qué comprar?</summary><p>No. Te enseño lo que hacen otros, con fecha y fuente. Que alguien famoso compre algo no significa que vaya a subir.</p></details>
+    <details><summary>¿Qué empresas salen?</summary><p>De momento unas 130 grandes que cotizan en Estados Unidos, porque allí estos datos son públicos.</p></details>
+  </section>
+</main>
+<footer>
+  <p><a href="https://www.instagram.com/sisiinvests/" target="_blank" rel="noopener">@sisiinvests</a></p>
+  <p id="fecha"></p>
+  <p>SisiRadar ofrece información general con fines educativos. No es asesoramiento financiero personalizado ni una recomendación de compra o venta. Invertir tiene riesgo de perder dinero. Datos: SEC EDGAR.</p>
+</footer>
+<script>
+/* Idiomas: el español es el texto de la página; idiomas.json guarda inglés, francés y portugués. Comparte idioma con el mapa (sr_lang). */
+(function(){
+  var sel=document.getElementById('idioma'),L='es',els=[],D=null;
+  try{L=localStorage.getItem('sr_lang')||'es'}catch(e){}
+  if(['es','en','fr','pt'].indexOf(L)<0)L='es';
+  function norm(t){return t.replace(/\s+/g,' ').trim()}
+  function key(e){var i=0;return norm([].map.call(e.childNodes,function(c){return c.nodeType===1?'<'+i+'>'+c.textContent+'</'+(i++)+'>':c.textContent}).join(''))}
+  [].forEach.call(document.querySelectorAll('header nav a,h1,h2,h3,summary,main p,footer p:last-child,small,.go a,.tool span,.key>span,.who b,.bar.ref b,a.btn'),function(e){
+    if(els.some(function(o){return o.e.contains(e)}))return;
+    els.push({e:e,k:key(e),n:[].slice.call(e.childNodes),t:[].map.call(e.children,function(c){return c.textContent})});
+  });
+  window.__els=els;
+  function put(){
+    var i=['en','fr','pt'].indexOf(L); document.documentElement.lang=L; sel.value=L;
+    els.forEach(function(o){
+      var kids=o.n.filter(function(c){return c.nodeType===1});
+      kids.forEach(function(c,j){if(o.t[j])c.textContent=o.t[j]});
+      o.e.replaceChildren.apply(o.e,o.n);
+      if(i<0||!D||!D[o.k])return;
+      o.e.replaceChildren.apply(o.e,D[o.k][i].split(/(<\d>.*?<\/\d>)/).filter(Boolean).map(function(x){
+        var m=/^<(\d)>(.*)<\/\d>$/.exec(x); if(!m)return document.createTextNode(x);
+        var c=kids[+m[1]]; if(m[2])c.textContent=m[2]; return c;
+      }));
+    });
+    window.dispatchEvent(new Event('idioma'));
+  }
+  async function go(){if(L!=='es'&&!D){try{D=await (await fetch('idiomas.json?v=6')).json()}catch(e){}}put()}
+  sel.onchange=function(){L=sel.value;try{localStorage.setItem('sr_lang',L)}catch(e){}go()};
+  go();
+})();
+</script>
+<script>
+/* Mapa de portada: datos reales de data/map.json. Tamaño = dinero de los grandes fondos; color = compran o venden. */
+(async function(){
+  var svg=document.getElementById('burbujas'), NS='http://www.w3.org/2000/svg', L;
+  try{L=(await (await fetch('data/map.json')).json()).nodes}catch(e){svg.parentNode.innerHTML='<a href="app/map/"><img src="mapa.jpg" alt="Abrir el mapa" style="width:100%;display:block"></a>';return}
+  L=L.filter(function(n){return n.type==='company'&&n.metrics.money>0}).sort(function(a,b){return b.metrics.money-a.metrics.money}).slice(0,70);
+  function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e}
+  function draw(){
+    var W=svg.clientWidth,H=svg.clientHeight,asp=W/H,P=[],max=Math.sqrt(L[0].metrics.money);
+    L.forEach(function(n){
+      var r=Math.max(9,58*Math.sqrt(n.metrics.money)/max),b=null;
+      if(!P.length)b={x:0,y:0};
+      else for(var d=0;!b;d+=2.5)for(var k=0;k<72;k++){
+        var a=k/72*6.2832+d,x=Math.cos(a)*d*asp,y=Math.sin(a)*d;
+        if(P.every(function(q){return Math.hypot(q.x-x,q.y-y)>=q.r+r+2.5})){b={x:x,y:y};break}
+      }
+      P.push({x:b.x,y:b.y,r:r,n:n});
+    });
+    var x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+    P.forEach(function(p){x0=Math.min(x0,p.x-p.r);x1=Math.max(x1,p.x+p.r);y0=Math.min(y0,p.y-p.r);y1=Math.max(y1,p.y+p.r)});
+    svg.setAttribute('viewBox',[x0-8,y0-8,x1-x0+16,y1-y0+16].join(' ')); svg.textContent='';
+    P.forEach(function(p){
+      var n=p.n,nb=n.metrics.net_buying,t=n.label_es,s=({GOOGL:'Google',TSM:'TSMC',MA:'Mastercard',MU:'Micron',META:'Meta',KO:'Coca-Cola',AMZN:'Amazon'})[t]||n.name_es.split(/ (Corp|Inc|Group|Holdings|Platforms|\()/)[0],g=el('a',{href:'app/company/'+t+'/','aria-label':n.name_es},svg);
+      el('circle',{cx:p.x,cy:p.y,r:p.r,fill:nb>0?'#3DD68C':nb<0?'#FF7A70':'#90A2D8',stroke:'#0E1D4D','stroke-width':0},g);
+      el('title',{},g).textContent=n.name_es;
+      var f=Math.min(17,p.r*3/Math.max(5,s.length)); if(f>=5)el('text',{x:p.x,y:p.y+f*.35,style:'font-size:'+f+'px'},g).textContent=s
+    });
+  }
+  draw(); var w=svg.clientWidth,z; addEventListener('resize',function(){clearTimeout(z);z=setTimeout(function(){if(svg.clientWidth!==w){w=svg.clientWidth;draw()}},150)});
+})();
+(async function(){
+  try{
+    var ids=await (await fetch('data/ids.json')).json();
+    var fd=ids.date.split('-').reverse().join('-'), pf=function(){document.getElementById('fecha').textContent=({es:'Datos guardados el # . No son en tiempo real.',en:'Data saved on # . Not real time.',fr:'Données enregistrées le # . Pas en temps réel.',pt:'Dados salvos em # . Não são em tempo real.'}[document.documentElement.lang]||'').replace('# ',fd)}; pf(); addEventListener('idioma',pf);
+    var d=await (await fetch('data/feed_kind_insider.json?v='+ids.date)).json(), g={};
+    d.items.forEach(function(i){
+      if(i.kind!=='insider_buy'||/programada/.test(i.detail_es))return;
+      var k=i.company.id+i.who, x=g[k]||(g[k]={c:i.company,who:i.who.split(' ')[0],role:(i.title_es.match(/^.*?\((.*)\) compra/)||[])[1]||'',v:0,date:i.date});
+      x.v+=i.value; if(i.date>x.date)x.date=i.date;
+    });
+    var rows=Object.values(g).sort(function(a,b){return b.v-a.v}).slice(0,6), tb=document.querySelector('#compras tbody');
+    rows.forEach(function(x){
+      var tr=tb.insertRow(), a=document.createElement('a'), s=document.createElement('small'), c=tr.insertCell();
+      a.href='app/company/'+x.c.ticker+'/'; a.textContent=x.c.name_es;
+      var n=x.who.charAt(0).toUpperCase()+x.who.slice(1).toLowerCase(), f=x.date.split('-');
+      s.textContent=n+(/Remarks/.test(x.role)?'':', '+x.role.replace(/^Executive Chairman$/,'presidente ejecutivo'))+' · '+(+f[2])+'-'+(+f[1])+'-'+f[0];
+      c.append(a,s); tr.insertCell().textContent=(x.v/1e6).toLocaleString('es-ES',{minimumFractionDigits:1,maximumFractionDigits:1})+' M$';
+    });
+    if(rows.length)document.getElementById('compras').hidden=false;
+  }catch(e){}
+})();
+</script>
+</body></html>
