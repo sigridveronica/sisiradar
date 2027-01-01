@@ -91,12 +91,24 @@ footer{padding:40px var(--pad) 56px;color:var(--muted);font-size:.88rem}
 footer p{max-width:62em}footer p+p{margin-top:12px}
 #idioma{background:transparent;color:inherit;border:1px solid rgba(255,255,255,.5);font:inherit;font-size:.92rem;padding:9px 8px;margin-left:auto}#idioma option{color:#0E1D4D}
 @media(max-width:799px){header.top{flex-wrap:wrap}header.top b{order:0}#idioma{order:1}header.top nav{order:2;width:100%}}
+</style><style>
+#mes{padding-top:clamp(40px,6vw,72px)}#mes .l{display:grid;gap:clamp(28px,5vw,72px)}@media(min-width:960px){#mes .l{grid-template-columns:5fr 7fr;align-items:start}}
+#mes h1{font-size:clamp(2.9rem,12vw,5rem)}#mes .l p{max-width:34em}#mes .l>div>p{margin-top:20px}
+.lista{border-top:1px solid var(--line)}.lista>div{display:grid;gap:2px 20px;padding:13px 0;border-bottom:1px solid var(--line)}@media(min-width:560px){.lista>div{grid-template-columns:9.5rem 1fr 1.5rem}}
+.lista p{color:var(--muted)}.lista div div{font-weight:600}.lista b{display:none;color:var(--muted);text-align:right;font-weight:400}@media(min-width:560px){.lista b{display:block}}
+.lista .no{display:flex;align-items:center;gap:8px;color:#FF9A3D}.btn.o{background:#FF9A3D;color:#0E1D4D;border-color:#FF9A3D}
+#riesgos{background:#E8EEFF;color:#0E1D4D;--muted:#45568C;--line:#BECBF2}#riesgos .g{display:grid;margin-top:32px;gap:0 56px}@media(min-width:800px){#riesgos .g{grid-template-columns:1fr 1fr}}
+#riesgos .g div{border-top:1px solid var(--line);padding:18px 0 22px}#riesgos h3{margin:0 0 4px;font-size:1.2rem;letter-spacing:-.02em}#riesgos .g p{color:var(--muted)}
+@media(max-width:759px){.top nav{gap:0 16px!important}.top a{font-size:.88rem;padding:5px 0}}
+.say h2{font-size:clamp(2.6rem,11vw,5rem);line-height:.95;letter-spacing:-.05em}
 </style></head><body>
-<header class="top"><b>SisiRadar</b><nav><a href="app/map/">Mapa</a><a href="app/chain/">Cadenas</a><a href="app/investors/">Quién compra</a><a class="cesta" href="app/portfolio/">Tu cartera</a><a href="radar/">Noticias del lunes</a><a href="app/about/">Quién soy</a><a href="app/calculator/">Calculadora</a></nav><select id="idioma" aria-label="Idioma / Language"><option value="es">ES</option><option value="en">EN</option><option value="fr">FR</option><option value="pt">PT</option></select></header>
+<header class="top"><b>SisiRadar</b><nav><a href="app/experiment/">Cartera del mes</a><a href="app/map/">Mapa</a><a href="app/chain/">Cadenas</a><a href="app/investors/">Quién compra</a><a class="cesta" href="app/portfolio/">Tu cartera</a><a href="radar/">Noticias del lunes</a><a href="app/about/">Quién soy</a><a href="app/calculator/">Calculadora</a></nav><select id="idioma" aria-label="Idioma / Language"><option value="es">ES</option><option value="en">EN</option><option value="fr">FR</option><option value="pt">PT</option></select></header>
 <main>
+  <section id="mes"><div class="l"><div><h1>La cartera de enero</h1><p>20 empresas y 100.000 $ de mentira, 5.000 $ en cada una. Es mi prueba para saber si mirar quién vende las piezas de cada tendencia sirve de algo.</p><p style="color:var(--muted)">Empieza con el cierre del 31 de diciembre de 2026. Todavía no hay resultado. La lista se revisa cada tres meses.</p><div class="go"><a class="btn o" href="app/experiment/">Ver la prueba entera</a></div></div><div class="lista"><div><p>Tecnología</p><div>Microsoft, Meta, Broadcom, Cisco, HPE, Lam Research, Applied Materials, Amphenol, Fortinet</div><b>9</b></div><div><p>Materias primas</p><div>Albemarle, Nucor, Southern Copper</div><b>3</b></div><div><p>Defensa</p><div>Lockheed Martin, Northrop Grumman</div><b>2</b></div><div><p>Telefonía</p><div>Verizon, AT&amp;T</div><b>2</b></div><div><p>Biotecnología</p><div>Regeneron, Vertex</div><b>2</b></div><div><p>Petróleo</p><div>Chevron</div><b>1</b></div><div><p>Agua</p><div>Xylem</div><b>1</b></div></div></div></section>
+  <section id="riesgos"><h2>Qué puede salir mal</h2><div class="g"><div><h3>Puedes perder dinero</h3><p>Esto es una prueba con dinero ficticio. Si compras estas acciones de verdad, lo que pierdas es tuyo.</p></div><div><h3>Hay mucha tecnología</h3><p>Son 9 de las 20. Si la tecnología cae, la cartera cae con ella.</p></div><div><h3>Algunas están caras</h3><p>La regla pide 20 empresas y no todas están a buen precio. Una buena empresa comprada cara también hace perder dinero.</p></div><div><h3>No sé si funciona</h3><p>No lo he probado con años anteriores. Necesito al menos tres años para decir si sirve.</p></div><div><h3>Las pequeñas se mueven más</h3><p>Las cinco pequeñas que enseño aparte pueden caer muy rápido, y cuesta más venderlas.</p></div></div></section>
   <div class="hero">
     <div class="say">
-      <h1>Mira qué compran los que saben</h1>
+      <h2>Mira qué compran los que saben</h2>
       <p>Los jefes que compran acciones de su propia empresa y los grandes fondos, en un mapa. Eliges una tendencia, bajas hasta la raíz y ves quién está comprando.</p>
       <div class="go"><a class="btn w" href="app/map/">Abrir el mapa</a><a class="btn" href="radar/">Mis noticias del lunes</a></div>
       <p style="font-size:.92rem;margin-top:18px">Gratis por ahora y sin registrarte.</p>
@@ -119,7 +131,7 @@ footer p{max-width:62em}footer p+p{margin-top:12px}
 
   <section id="cesta">
     <div class="two">
-      <div><h2>Haz tu cesta y mira tu mapa</h2>
+      <div><h2>Diseña tu cartera</h2>
         <p style="margin-top:24px">Cada empresa tiene su botón «Añadir a la cesta». Mete las acciones que tienes o las que te llaman la atención.</p>
         <p style="margin-top:16px">Después abre la cesta, arriba. Te sale un mapa solo con las tuyas y ves cuáles están relacionadas.</p>
         <p style="margin-top:16px">En el ejemplo, Micron le vende a NVIDIA, y NVIDIA compite con Broadcom. Si a una le va mal, mira las otras.</p>
