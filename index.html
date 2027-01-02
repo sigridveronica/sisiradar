@@ -319,7 +319,7 @@ header.top nav a{white-space:nowrap}
     });
     window.dispatchEvent(new Event('idioma'));
   }
-  async function go(){if(L!=='es'&&!D){try{D=await (await fetch('idiomas.json?v=17')).json()}catch(e){}}put()}
+  async function go(){if(L!=='es'&&!D){try{D=await (await fetch('idiomas.json?v=18')).json()}catch(e){}}put()}
   sel.onchange=function(){L=sel.value;try{localStorage.setItem('sr_lang',L)}catch(e){}go()};
   go();
 })();
