@@ -25,8 +25,13 @@ figure{margin:30px 0}figcaption{font-weight:700;margin-bottom:4px}
 .b{display:grid;grid-template-columns:1fr auto;gap:2px 12px;margin-top:14px}.b b{font-variant-numeric:tabular-nums}.b i{grid-column:1/-1;height:22px;background:#90A2D8}.b i.on{background:var(--o)}
 .f{border-top:1px solid var(--line);padding:20px 0}.f h3{margin-top:0}.f p{margin-bottom:8px}.f p:last-child{margin:0}
 .s{font-size:.88rem;color:var(--muted)}
-</style></head><body>
-<div class="top"><b>SisiRadar</b><a href="../">Volver</a></div>
+</style></head><body><!--menu--><style>
+html{scroll-padding-top:80px}.srm,.srm *{box-sizing:border-box}.srm{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;min-height:64px;padding:0 clamp(20px,5vw,64px);background:#3565F2;color:#fff;border-bottom:1px solid #ffffff40;font:400 16px/1.5 Archivo,system-ui,sans-serif;letter-spacing:0;text-align:left}
+.srm>a{font-weight:800;font-size:1.15rem;letter-spacing:-.03em}.srm a{color:#fff!important;text-decoration:none;white-space:nowrap}.srm nav{display:flex;flex-wrap:wrap;gap:0 26px;margin:0 0 0 auto;padding:0}.srm nav a{font-size:.95rem;padding:9px 0}.srm nav a:hover,.srm nav a[aria-current]{text-decoration:underline;text-underline-offset:5px}.srm nav a[aria-current]{font-weight:700}
+.srm a.cesta{background:#FF9A3D;color:#0E1D4D!important;font-weight:700;padding:5px 10px!important;align-self:center}.srm a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.srm div{display:flex;border:1px solid #ffffff80}.srm div a{font-weight:600;font-size:.95rem;line-height:1;padding:11px 16px}.srm div a[aria-current]{background:#fff;color:#1D3FB0!important}
+@media(max-width:799px){html{scroll-padding-top:130px}.srm{padding-top:8px;gap:2px 10px;min-height:0}.srm div{margin-left:auto}.srm div a{padding:8px 10px;font-size:.88rem}.srm nav{width:100%;margin:0;gap:0 14px;padding-bottom:5px}.srm nav a{font-size:.86rem;padding:3px 0}.srm a.cesta{padding:1px 7px!important}}
+</style><header class="srm"><a href="/">SisiRadar</a><div><a href="/?modo=nuevo" aria-current="true">Nuevo</a><a href="/?modo=avanzado">Avanzado</a></div><nav aria-label="Menú"><a href="/app/experiment/">Cartera del mes</a><a href="/rendimiento/">Rendimiento</a><a href="/empezar/" aria-current="page">Para empezar</a><a href="/app/about/">Quién soy</a><a href="/app/calculator/">Calculadora</a></nav></header><script>document.querySelectorAll('.srm div a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('sr_mode',a.search.split('=')[1])}catch(e){}})})</script><!--/menu-->
 <div class="in"><header class="h"><h1>Empezar a invertir y aguantar las caídas</h1>
 <p style="margin-top:24px">La bolsa va a caer. No sé cuándo, y quien te diga que lo sabe tampoco. Lo que sí puedes decidir antes es cuánto te va a doler.</p>
 <nav class="toc"><a href="#cuentas">Dónde abrir una cuenta</a><a href="#empezar">Por dónde empezar</a><a href="#caidas">Qué hacer con las caídas</a><a href="#bonos">Qué bonos ayudan y cuáles no</a></nav></header></div>
